@@ -1,10 +1,22 @@
 'use client'
 
-import { Mail, MapPin } from 'lucide-react'
+import dynamic from 'next/dynamic'
+import { Loader2, Mail, MapPin } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/ui/SocialIcons'
 import { SectionTitle } from '../ui/SectionTitle'
-import { ContactForm } from '@/features/contact/ContactForm'
 import { PERSONAL_INFO } from '@/constants/data'
+
+// Chargé à la demande : évite d'embarquer react-hook-form/zod dans le bundle initial
+const ContactForm = dynamic(
+  () => import('@/features/contact/ContactForm').then((m) => m.ContactForm),
+  {
+    loading: () => (
+      <div className="flex items-center justify-center p-12 border border-wire bg-surface">
+        <Loader2 size={22} className="animate-spin text-primary" aria-label="Chargement du formulaire" />
+      </div>
+    ),
+  }
+)
 
 const CONTACT_LINKS = [
   {

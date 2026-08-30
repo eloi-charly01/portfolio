@@ -81,11 +81,13 @@ export function ContactForm() {
       {/* Name + Email */}
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
+          <label htmlFor="contact-name" className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
             Nom *
           </label>
           <input
             {...register('name')}
+            id="contact-name"
+            aria-invalid={!!errors.name}
             placeholder="Jean Dupont"
             className={cn(
               inputBase,
@@ -97,11 +99,13 @@ export function ContactForm() {
           )}
         </div>
         <div>
-          <label className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
+          <label htmlFor="contact-email" className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
             Email *
           </label>
           <input
             {...register('email')}
+            id="contact-email"
+            aria-invalid={!!errors.email}
             type="email"
             placeholder="jean@example.com"
             className={cn(
@@ -117,11 +121,13 @@ export function ContactForm() {
 
       {/* Subject */}
       <div>
-        <label className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
+        <label htmlFor="contact-subject" className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
           Sujet *
         </label>
         <input
           {...register('subject')}
+          id="contact-subject"
+          aria-invalid={!!errors.subject}
           placeholder="Mission freelance · Recrutement · Collaboration"
           className={cn(
             inputBase,
@@ -135,11 +141,13 @@ export function ContactForm() {
 
       {/* Message */}
       <div>
-        <label className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
+        <label htmlFor="contact-message" className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
           Message *
         </label>
         <textarea
           {...register('message')}
+          id="contact-message"
+          aria-invalid={!!errors.message}
           rows={5}
           placeholder="Décrivez votre projet, votre besoin ou votre proposition..."
           className={cn(
@@ -154,8 +162,8 @@ export function ContactForm() {
       </div>
 
       {status === 'error' && (
-        <div className="flex items-center gap-2 text-red-400 text-xs border border-red-500/30 bg-red-500/5 p-3">
-          <AlertCircle size={14} />
+        <div role="alert" className="flex items-center gap-2 text-red-400 text-xs border border-red-500/30 bg-red-500/5 p-3">
+          <AlertCircle size={14} aria-hidden="true" />
           Une erreur s'est produite. Veuillez réessayer ou m'écrire directement.
         </div>
       )}

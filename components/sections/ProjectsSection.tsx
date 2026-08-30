@@ -112,9 +112,10 @@ export function ProjectsSection() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`Voir ${project.title} sur GitHub`}
                         className="text-ghost hover:text-primary transition-colors"
                       >
-                        <GithubIcon size={16} />
+                        <GithubIcon size={16} aria-hidden="true" />
                       </a>
                     ) : (
                       <span className="text-[10px] text-ghost uppercase tracking-wider">

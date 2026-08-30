@@ -35,7 +35,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-background">
+      <main id="main-content" className="min-h-screen bg-background">
         {/* Hero area */}
         <div className="relative pt-24 pb-16 border-b border-wire">
           <div
@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
             {/* Metrics */}
             <div className="flex flex-wrap gap-4">
               {project.metrics.map(({ metric, label }) => (
-                <div key={metric} className="px-6 py-4 bg-surface border border-wire min-w-[120px]">
+                <div key={metric} className="px-6 py-4 bg-surface border border-wire min-w-30">
                   <div
                     className="text-3xl font-extrabold text-primary leading-none"
                     style={{ textShadow: '0 0 12px rgba(255,45,85,0.45)' }}
