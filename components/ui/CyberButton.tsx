@@ -11,6 +11,7 @@ interface CyberButtonProps {
   className?: string
   type?: 'button' | 'submit' | 'reset'
   disabled?: boolean
+  download?: boolean
 }
 
 export function CyberButton({
@@ -22,6 +23,7 @@ export function CyberButton({
   className,
   type = 'button',
   disabled = false,
+  download = false,
 }: CyberButtonProps) {
   const sizes = {
     sm: 'px-4 py-2 text-xs',
@@ -53,6 +55,7 @@ export function CyberButton({
         href={href}
         target={isExternal ? '_blank' : undefined}
         rel={isExternal ? 'noopener noreferrer' : undefined}
+        download={download || undefined}
         className={base}
       >
         {children}

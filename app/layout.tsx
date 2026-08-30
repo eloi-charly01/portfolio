@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Geist_Mono } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -20,6 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Eloi Charly — Développeur Full Stack PHP Symfony Next.js",
     template: "%s | Eloi Charly",
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    url: "https://eloi-charly.dev",
+    url: SITE_URL,
     title: "Eloi Charly — Développeur Full Stack PHP Symfony Next.js",
     description:
       "Développeur PHP Full Stack avec 4+ ans d'expérience. Symfony, Laravel, API Platform, Next.js. Disponible en télétravail.",
@@ -69,7 +71,7 @@ const jsonLd = {
   "@type": "Person",
   name: "RANDRIAMIHAINGO Herinandrianina Eloi Charly",
   jobTitle: "Développeur PHP Full Stack",
-  url: "https://eloi-charly.dev",
+  url: SITE_URL,
   email: "nandry556@gmail.com",
   sameAs: [
     "https://github.com/eloi-charly01",

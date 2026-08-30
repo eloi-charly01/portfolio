@@ -13,6 +13,8 @@ const schema = z.object({
   email: z.string().email('Adresse email invalide'),
   subject: z.string().min(3, 'Le sujet est requis'),
   message: z.string().min(20, 'Le message doit faire au moins 20 caractères'),
+  // Honeypot anti-spam — doit rester vide
+  website: z.string().optional(),
 })
 
 type FormData = z.infer<typeof schema>
@@ -66,6 +68,16 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      {/* Honeypot — invisible pour les humains, rempli par les bots */}
+      <input
+        {...register('website')}
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-9999px] h-0 w-0 opacity-0"
+      />
+
       {/* Name + Email */}
       <div className="grid sm:grid-cols-2 gap-4">
         <div>

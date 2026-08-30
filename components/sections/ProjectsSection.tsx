@@ -2,6 +2,7 @@
 
 import { ArrowRight } from 'lucide-react'
 import { GithubIcon } from '@/components/ui/SocialIcons'
+import Image from 'next/image'
 import Link from 'next/link'
 import { SectionTitle } from '../ui/SectionTitle'
 import { Badge } from '../ui/Badge'
@@ -31,14 +32,26 @@ export function ProjectsSection() {
             >
                 {/* Card image area */}
                 <div className="relative h-40 bg-panel border-b border-wire overflow-hidden flex items-center justify-center">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/8 to-transparent" />
-                  <span
-                    className="text-6xl font-extrabold text-primary/8 uppercase tracking-tighter select-none"
-                    aria-hidden
-                  >
-                    {project.title.slice(0, 3).toUpperCase()}
-                  </span>
-                  <div className="absolute inset-0 bg-gradient-to-t from-surface/90 via-surface/20 to-transparent" />
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={`Capture d'écran — ${project.title}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <>
+                      <div className="absolute inset-0 bg-linear-to-br from-primary/8 to-transparent" />
+                      <span
+                        className="text-6xl font-extrabold text-primary/8 uppercase tracking-tighter select-none"
+                        aria-hidden
+                      >
+                        {project.title.slice(0, 3).toUpperCase()}
+                      </span>
+                    </>
+                  )}
+                  <div className="absolute inset-0 bg-linear-to-t from-surface/90 via-surface/20 to-transparent" />
 
                   <div className="absolute bottom-3 left-4">
                     <span className="text-xs font-bold text-primary tracking-wider uppercase">
@@ -94,7 +107,7 @@ export function ProjectsSection() {
                     >
                       Voir le détail <ArrowRight size={12} />
                     </Link>
-                    {project.githubUrl && (
+                    {project.githubUrl ? (
                       <a
                         href={project.githubUrl}
                         target="_blank"
@@ -103,6 +116,10 @@ export function ProjectsSection() {
                       >
                         <GithubIcon size={16} />
                       </a>
+                    ) : (
+                      <span className="text-[10px] text-ghost uppercase tracking-wider">
+                        Client · Code privé
+                      </span>
                     )}
                   </div>
                 </div>

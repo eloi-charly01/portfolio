@@ -1,11 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { PROJECTS } from '@/constants/data'
-export const dynamic = "force-static";
-const BASE_URL = "https://eloi-charly01.github.io";
+import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectPages = PROJECTS.map((p) => ({
-    url: `${BASE_URL}/projects/${p.slug}`,
+    url: `${SITE_URL}/projects/${p.slug}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
@@ -13,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: BASE_URL,
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,

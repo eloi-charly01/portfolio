@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Eloi Charly
 
-## Getting Started
+Portfolio professionnel de **RANDRIAMIHAINGO Herinandrianina Eloi Charly**, développeur Full Stack PHP (Symfony, Laravel) & Next.js basé à Antananarivo, Madagascar.
 
-First, run the development server:
+## Stack technique
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework** : Next.js 16 (App Router) + React 19
+- **Langage** : TypeScript (strict)
+- **Styles** : Tailwind CSS 4
+- **Formulaire** : React Hook Form + Zod
+- **Email** : Resend (route API `/api/contact`)
+- **Icônes** : Lucide React
+- **Hébergement** : Vercel
+
+## Structure du projet
+
+```
+app/                  Pages (App Router), route API contact, sitemap, robots
+components/
+  layout/             Navbar, Footer
+  sections/           Sections de la page d'accueil (Hero, About, Skills…)
+  ui/                 Composants réutilisables (CyberButton, Badge…)
+constants/data.ts     Contenu du portfolio (expériences, projets, compétences)
+features/contact/     Formulaire de contact
+lib/                  Utilitaires (cn, SITE_URL)
+public/
+  cv/                 CV téléchargeable (PDF)
+  projects/           Captures d'écran des projets
+types/                Types TypeScript partagés
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Développement local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+cp .env.example .env.local   # puis renseigner les valeurs
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Variables d'environnement
 
-## Learn More
+| Variable | Description |
+|---|---|
+| `RESEND_API_KEY` | Clé API [Resend](https://resend.com/api-keys) pour le formulaire de contact |
+| `CONTACT_EMAIL` | Adresse de réception des messages |
+| `NEXT_PUBLIC_SITE_URL` | URL publique du site (SEO, sitemap, OpenGraph) |
 
-To learn more about Next.js, take a look at the following resources:
+## Déploiement (Vercel)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Importer le dépôt sur [vercel.com](https://vercel.com)
+2. Renseigner les variables d'environnement ci-dessus dans *Settings → Environment Variables*
+3. Chaque push sur `master` déclenche un déploiement automatique
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Mise à jour du contenu
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Textes / projets / expériences** : [constants/data.ts](constants/data.ts)
+- **CV** : remplacer `public/cv/eloi-charly-cv.pdf`
+- **Captures projets** : déposer dans `public/projects/` puis renseigner le champ `image` du projet dans `data.ts`

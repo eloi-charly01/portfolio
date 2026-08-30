@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowDown, Mail } from 'lucide-react'
+import { ArrowDown, Download, Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/ui/SocialIcons'
 import { useTypewriter } from '@/hooks/useTypewriter'
 import { CyberButton } from '../ui/CyberButton'
@@ -68,6 +68,10 @@ export function HeroSection() {
             </CyberButton>
             <CyberButton href="#contact" variant="outline" size="lg">
               Me contacter
+            </CyberButton>
+            <CyberButton href="/cv/eloi-charly-cv.pdf" variant="ghost" size="lg" download>
+              <Download size={15} />
+              Télécharger CV
             </CyberButton>
           </div>
 

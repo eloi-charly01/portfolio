@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, Building2, Calendar } from 'lucide-react'
+import { ArrowLeft, Building2, Calendar, Lock } from 'lucide-react'
 import { GithubIcon } from '@/components/ui/SocialIcons'
 import type { Metadata } from 'next'
 import { PROJECTS } from '@/constants/data'
@@ -83,6 +84,19 @@ export default async function ProjectPage({ params }: Props) {
                 </div>
               ))}
             </div>
+
+            {project.image && (
+              <div className="relative mt-10 aspect-video border border-wire overflow-hidden clip-cyber-lg">
+                <Image
+                  src={project.image}
+                  alt={`Capture d'écran — ${project.title}`}
+                  fill
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+            )}
           </div>
         </div>
 
@@ -129,8 +143,8 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           {/* CTA */}
-          <div className="flex flex-wrap gap-4 pt-4">
-            {project.githubUrl && (
+          <div className="flex flex-wrap items-center gap-4 pt-4">
+            {project.githubUrl ? (
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -140,6 +154,11 @@ export default async function ProjectPage({ params }: Props) {
                 <GithubIcon size={16} />
                 Voir sur GitHub
               </a>
+            ) : (
+              <span className="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold text-ghost border border-wire uppercase tracking-wider clip-cyber">
+                <Lock size={13} />
+                Projet client — code privé
+              </span>
             )}
             <Link
               href="/#contact"

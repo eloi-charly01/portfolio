@@ -40,6 +40,7 @@ export interface Project {
   metrics: Achievement[]
   technologies: string[]
   featured: boolean
+  image?: string // chemin public, ex. /projects/mon-slug.webp
   githubUrl?: string
   demoUrl?: string
 }
