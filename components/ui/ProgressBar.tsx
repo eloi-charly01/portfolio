@@ -1,13 +1,10 @@
-'use client'
-
-import { cn } from '@/lib/utils'
+import clsx from 'clsx'
 
 interface ProgressBarProps {
   label: string
   value: number // 0-100
   showLevel?: boolean
   className?: string
-  delay?: number
 }
 
 const levelLabel = (v: number) => {
@@ -17,25 +14,23 @@ const levelLabel = (v: number) => {
   return 'Débutant'
 }
 
-export function ProgressBar({ label, value, showLevel = true, className, delay = 0 }: ProgressBarProps) {
+export function ProgressBar({ label, value, showLevel = true, className }: ProgressBarProps) {
   return (
-    <div className={cn('space-y-2 animate-fade-in', className)} style={{ animationDelay: `${delay}ms` }}>
+    <div className={clsx('space-y-2', className)}>
       <div className="flex justify-between items-center">
-        <span className="text-sm font-semibold text-foreground">{label}</span>
-        {showLevel && (
-          <span className="text-xs font-bold text-primary font-mono tracking-wide">{levelLabel(value)}</span>
-        )}
+        <span className="text-sm font-medium text-foreground">{label}</span>
+        {showLevel && <span className="text-xs text-dim">{levelLabel(value)}</span>}
       </div>
-      <div className="relative h-1.5 bg-wire overflow-hidden rounded-sm">
-        <div
-          className="absolute inset-y-0 left-0 bg-primary shadow-[0_0_8px_rgba(255,45,85,0.6)] animate-progress-fill"
-          style={{ '--progress-width': `${value}%`, animationDelay: `${delay}ms` } as React.CSSProperties}
-        />
-        {/* Shimmer */}
-        <div
-          className="absolute inset-y-0 w-12 bg-linear-to-r from-transparent via-white/40 to-transparent animate-progress-shimmer"
-          style={{ '--shimmer-end': `calc(${value}% - 1.5rem)`, animationDelay: `${delay}ms` } as React.CSSProperties}
-        />
+      <div
+        role="progressbar"
+        aria-label={label}
+        aria-valuenow={value}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuetext={`${levelLabel(value)} (${value}%)`}
+        className="h-1.5 rounded-full bg-wire overflow-hidden"
+      >
+        <div className="h-full rounded-full bg-foreground" style={{ width: `${value}%` }} />
       </div>
     </div>
   )

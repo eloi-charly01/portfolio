@@ -1,129 +1,66 @@
 @import "tailwindcss";
 
-/* ─── Design System: Premium Portfolio ─── */
 @theme inline {
-  /* Background & surface hierarchy */
-  --color-background: #0a0a0f;
-  --color-foreground: #ffffff;
-  --color-surface:    #0f0f1a;
-  --color-panel:      #13131f;
+  --color-background: #fafafa;
+  --color-foreground: #171717;
+  --color-surface:    #ffffff;
+  --color-panel:      #f4f4f5;
+  --color-primary:    #171717;
+  --color-wire:       #e5e5e5;
+  --color-dim:        #525252;
+  --color-ghost:      #6b6b6b;
 
-  /* Brand accent - refined red */
-  --color-primary:    #ff2d55;
-
-  /* Border & text shades - improved contrast for accessibility */
-  --color-wire:       #1a1a2e;
-  --color-dim:        #b8b8c8;
-  --color-ghost:      #8a8a9a;
-
-  /* Typography */
-  --font-sans: var(--font-be-vietnam-pro), "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), "SF Mono", "Monaco", "Cascadia Code", monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* ─── Custom utilities ─── */
-@utility glow-red {
-  box-shadow: 0 0 20px rgba(255, 45, 85, 0.6), 0 0 40px rgba(255, 45, 85, 0.3);
-}
-
-@utility glow-red-sm {
-  box-shadow: 0 0 12px rgba(255, 45, 85, 0.5);
-}
-
-@utility clip-cyber {
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-}
-
-@utility clip-cyber-lg {
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-}
-
-@utility grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 45, 85, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 45, 85, 0.025) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-/* ─── Base styles ─── */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
 
 body {
-  background-color: #0a0a0f;
-  color: #ffffff;
+  background-color: #fafafa;
+  color: #171717;
   font-family: var(--font-sans);
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  letter-spacing: -0.01em;
 }
 
-/* Selection */
 ::selection {
-  background: rgba(255, 45, 85, 0.25);
-  color: #ffffff;
+  background: #e5e5e5;
+  color: #171717;
 }
 
-/* Custom scrollbar - premium style */
-::-webkit-scrollbar            { width: 6px; }
-::-webkit-scrollbar-track      { background: #0a0a0f; }
-::-webkit-scrollbar-thumb      { 
-  background: linear-gradient(180deg, #ff2d55 0%, #ff4d6d 100%);
-  border-radius: 3px;
-  transition: background 0.3s ease;
-}
-::-webkit-scrollbar-thumb:hover { 
-  background: linear-gradient(180deg, #ff4d6d 0%, #ff6d85 100%);
-}
-
-/* Smooth transitions for interactive elements */
-a, button {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Enhanced focus styles */
 :focus-visible {
-  outline: 2px solid rgba(255, 45, 85, 0.6);
-  outline-offset: 3px;
+  outline: 2px solid #171717;
+  outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Typography enhancements */
 h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
-  font-weight: 700;
 }
 
-/* Performance optimizations */
-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Smooth image loading */
-img {
-  content-visibility: auto;
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* GPU acceleration for animations - limit to essential transforms */
-.will-change-transform {
-  will-change: transform;
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out both;
 }
 
-.will-change-opacity {
-  will-change: opacity;
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out both;
 }
 
-/* Disable expensive filters and effects for better performance */
-* {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-/* Reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -134,88 +71,3 @@ img {
     scroll-behavior: auto !important;
   }
 }
-img {
-  image-rendering: -webkit-optimize-contrast;
-}
-
-/* Premium backdrop blur for modals/overlays */
-.backdrop-premium {
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-}
-
-/* Animate in on scroll */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeInUp {
-  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-/* ─── Performance-Optimized CSS Animations (no JS) ─── */
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes bounce-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(7px); }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-bounce-slow {
-  animation: bounce-slow 1.6s ease-in-out infinite;
-}
-
-/* Animation delay utilities */
-.animation-delay-100 { animation-delay: 100ms; }
-.animation-delay-200 { animation-delay: 200ms; }
-.animation-delay-300 { animation-delay: 300ms; }
-
-/* Progress bar animations */
-@keyframes progress-fill {
-  from { width: 0; }
-  to { width: var(--progress-width, 0%); }
-}
-
-@keyframes progress-shimmer {
-  from { left: -3rem; }
-  to { left: var(--shimmer-end, 0); }
-}
-
-.animate-progress-fill {
-  animation: progress-fill 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-progress-shimmer {
-  animation: progress-shimmer 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.animation-delay-400 { animation-delay: 400ms; }
-
