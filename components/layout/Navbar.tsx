@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Menu, X, Zap } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { Menu, X } from 'lucide-react'
+import clsx from 'clsx'
 
 const NAV_LINKS = [
   { href: '#about', label: 'À propos' },
@@ -19,7 +19,8 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState('home')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60)
+    const onScroll = () => setScrolled(window.scrollY > 20)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -37,7 +38,6 @@ export function Navbar() {
     return () => observer.disconnect()
   }, [])
 
-  // Prevent body scroll when menu open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
@@ -46,93 +46,79 @@ export function Navbar() {
   return (
     <>
       <header
-        className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-          scrolled
-            ? 'bg-background/95 border-b border-wire'
-            : 'bg-transparent'
+        className={clsx(
+          'fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-200',
+          scrolled || menuOpen
+            ? 'bg-background/90 backdrop-blur border-wire'
+            : 'bg-background border-transparent'
         )}
       >
-        <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <a href="#home" className="flex items-center gap-2 group shrink-0" aria-label="Retour à l'accueil">
-            <Zap size={16} className="text-primary fill-current" aria-hidden="true" />
-            <span className="font-extrabold tracking-widest uppercase text-sm">
-              ELOI<span className="text-primary">.</span>CHARLY
-            </span>
+        <nav
+          aria-label="Navigation principale"
+          className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"
+        >
+          <a href="#home" className="font-semibold text-foreground tracking-tight shrink-0">
+            Eloi Charly
           </a>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
-            {NAV_LINKS.map(({ href, label }) => (
-              <a
-                key={href}
-                href={href}
-                aria-current={activeSection === href.slice(1) ? 'page' : undefined}
-                className={cn(
-                  'text-xs font-semibold tracking-widest uppercase transition-colors duration-200',
-                  activeSection === href.slice(1)
-                    ? 'text-primary'
-                    : 'text-dim hover:text-foreground'
-                )}
-              >
-                {label}
-              </a>
-            ))}
-          </div>
+          <ul className="hidden md:flex items-center gap-7">
+            {NAV_LINKS.map(({ href, label }) => {
+              const active = activeSection === href.slice(1)
+              return (
+                <li key={href}>
+                  <a
+                    href={href}
+                    aria-current={active ? 'location' : undefined}
+                    className={clsx(
+                      'text-sm transition-colors',
+                      active ? 'text-foreground font-medium' : 'text-dim hover:text-foreground'
+                    )}
+                  >
+                    {label}
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
 
-          {/* CTA */}
           <a
             href="#contact"
-            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold tracking-widest uppercase text-primary border border-primary/40 hover:bg-primary/10 hover:border-primary transition-all duration-300 clip-cyber"
+            className="hidden md:inline-flex h-9 items-center rounded-lg bg-foreground px-3 text-sm font-medium text-white transition-colors hover:bg-neutral-700"
           >
             Me contacter
           </a>
 
-          {/* Mobile toggle */}
           <button
-            className="md:hidden text-dim hover:text-primary transition-colors"
+            type="button"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground hover:bg-panel"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
+            aria-label={menuOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </nav>
       </header>
 
-      {/* Mobile fullscreen menu */}
       {menuOpen && (
         <div
-          className={cn(
-            'fixed inset-0 z-40 bg-background/97 backdrop-blur-xl flex flex-col items-center justify-center gap-10',
-            'animate-fade-in'
-          )}
+          id="mobile-menu"
+          className="fixed inset-0 top-16 z-40 bg-background px-6 py-8 md:hidden animate-fade-in"
         >
-          {/* Corner decorations */}
-          <div className="absolute top-0 left-0 w-24 h-24 border-l-2 border-t-2 border-primary/20" />
-          <div className="absolute bottom-0 right-0 w-24 h-24 border-r-2 border-b-2 border-primary/20" />
-
-          {NAV_LINKS.map(({ href, label }, i) => (
-            <a
-              key={href}
-              href={href}
-              onClick={() => setMenuOpen(false)}
-              className="text-2xl font-extrabold tracking-wider uppercase text-dim hover:text-primary transition-colors animate-fade-in-up"
-              style={{ animationDelay: `${i * 60}ms` }}
-            >
-              {label}
-            </a>
-          ))}
-
-          <a
-            href="#contact"
-            onClick={() => setMenuOpen(false)}
-            className="mt-4 px-8 py-4 text-sm font-bold tracking-widest uppercase bg-primary text-white clip-cyber animate-fade-in-up"
-            style={{ animationDelay: `${NAV_LINKS.length * 60}ms` }}
-          >
-            Me contacter
-          </a>
+          <ul className="flex flex-col gap-1">
+            {NAV_LINKS.map(({ href, label }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded-lg px-3 py-3 text-lg font-medium text-foreground hover:bg-panel"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </>

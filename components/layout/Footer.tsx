@@ -1,55 +1,39 @@
-import { Mail, Zap } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/ui/SocialIcons'
+
+const SOCIAL_LINKS = [
+  { href: 'https://github.com/eloi-charly01', label: 'Voir mon profil GitHub', icon: GithubIcon },
+  { href: 'https://linkedin.com/in/eloi-charly', label: 'Voir mon profil LinkedIn', icon: LinkedinIcon },
+  { href: 'mailto:nandry556@gmail.com', label: "M'envoyer un email", icon: Mail },
+]
 
 export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative border-t border-wire">
-      <div className="max-w-7xl mx-auto px-6 py-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Logo */}
-          <div className="flex items-center gap-2" aria-label="Logo Eloi Charly">
-            <Zap size={15} className="text-primary fill-current" aria-hidden="true" />
-            <span className="font-extrabold tracking-widest uppercase text-sm">
-              ELOI<span className="text-primary">.</span>CHARLY
-            </span>
-          </div>
+    <footer className="border-t border-wire bg-surface">
+      <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p className="font-semibold text-foreground tracking-tight">Eloi Charly</p>
 
-          {/* Social links */}
-          <div className="flex items-center gap-5" role="navigation" aria-label="Liens de réseaux sociaux">
-            <a
-              href="https://github.com/eloi-charly01"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ghost hover:text-primary transition-colors"
-              aria-label="Voir mon profil GitHub"
-            >
-              <GithubIcon size={18} aria-hidden="true" />
-            </a>
-            <a
-              href="https://linkedin.com/in/eloi-charly"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ghost hover:text-primary transition-colors"
-              aria-label="Voir mon profil LinkedIn"
-            >
-              <LinkedinIcon size={18} aria-hidden="true" />
-            </a>
-            <a
-              href="mailto:nandry556@gmail.com"
-              className="text-ghost hover:text-primary transition-colors"
-              aria-label="M'envoyer un email"
-            >
-              <Mail size={18} aria-hidden="true" />
-            </a>
-          </div>
+        <nav aria-label="Réseaux sociaux">
+          <ul className="flex items-center gap-1">
+            {SOCIAL_LINKS.map(({ href, label, icon: Icon }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  aria-label={label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-dim hover:text-foreground hover:bg-panel transition-colors"
+                >
+                  <Icon size={18} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          {/* Copyright */}
-          <p className="text-xs text-ghost">
-            © {year} Eloi Charly — Développeur Full Stack
-          </p>
-        </div>
+        <p className="text-sm text-dim">© {year} Eloi Charly — Développeur Full Stack</p>
       </div>
     </footer>
   )
