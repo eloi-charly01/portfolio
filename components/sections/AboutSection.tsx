@@ -1,8 +1,6 @@
-'use client'
-
-import { MapPin, Clock, Globe, Award } from 'lucide-react'
+import { MapPin, Globe, Award } from 'lucide-react'
 import { SectionTitle } from '../ui/SectionTitle'
-import { CyberCard } from '../ui/CyberCard'
+import { Card } from '../ui/Card'
 
 const HIGHLIGHTS = [
   {
@@ -39,79 +37,69 @@ const INFO_CARDS = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-28 relative">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="animate-fade-in-up">
-          <SectionTitle
-            label="À propos"
-            description="Architecte de solutions web robustes, passionné par le clean code et les architectures scalables."
-          />
-        </div>
+    <section id="about" className="py-24">
+      <div className="max-w-6xl mx-auto px-6">
+        <SectionTitle
+          label="À propos"
+          description="Architecte de solutions web robustes, passionné par le clean code et les architectures scalables."
+        />
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Bio */}
-          <div className="space-y-6 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
-              <div className="space-y-4 text-dim leading-relaxed">
-                <p>
-                  Développeur Full Stack depuis{' '}
-                  <strong className="text-foreground font-bold">plus de 4 ans</strong>, spécialisé
-                  dans la conception d'applications métier critiques avec{' '}
-                  <strong className="text-primary font-bold">Symfony</strong>,{' '}
-                  <strong className="text-primary font-bold">Laravel</strong> et{' '}
-                  <strong className="text-primary font-bold">API Platform</strong>.
-                </p>
-                <p>
-                  Mon expertise couvre l'ensemble de la chaîne de valeur : de l'architecture backend
-                  et la modélisation de bases de données complexes, jusqu'aux interfaces modernes avec{' '}
-                  <strong className="text-primary font-bold">React / Next.js</strong>. Chaque
-                  ligne de code est pensée pour la maintenabilité et la performance.
-                </p>
-                <p>
-                  Adepte des principes{' '}
-                  <strong className="text-primary font-bold">SOLID</strong> et du{' '}
-                  <strong className="text-foreground font-bold">Clean Code</strong>, je privilégie
-                  les architectures robustes et évolutives. Résultats mesurables : réductions de 40 à
-                  70% des temps de traitement sur mes projets récents.
-                </p>
-              </div>
-
-              {/* Info grid */}
-              <div className="grid grid-cols-2 gap-3">
-                {INFO_CARDS.map(({ icon: Icon, label, value }) => (
-                  <div
-                    key={label}
-                    className="flex items-start gap-3 p-3 bg-surface border border-wire hover:border-primary/30 transition-colors"
-                  >
-                    <Icon size={15} className="text-primary mt-0.5 shrink-0" />
-                    <div>
-                      <p className="text-xs text-ghost uppercase tracking-wider">{label}</p>
-                      <p className="text-sm font-semibold text-foreground mt-0.5 leading-tight">
-                        {value}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          <div className="space-y-8">
+            <div className="space-y-4 text-dim leading-relaxed">
+              <p>
+                Développeur Full Stack depuis{' '}
+                <strong className="text-foreground font-semibold">plus de 4 ans</strong>, spécialisé
+                dans la conception d’applications métier critiques avec{' '}
+                <strong className="text-foreground font-semibold">Symfony</strong>,{' '}
+                <strong className="text-foreground font-semibold">Laravel</strong> et{' '}
+                <strong className="text-foreground font-semibold">API Platform</strong>.
+              </p>
+              <p>
+                Mon expertise couvre l’ensemble de la chaîne de valeur : de l’architecture backend
+                et la modélisation de bases de données complexes, jusqu’aux interfaces modernes avec{' '}
+                <strong className="text-foreground font-semibold">React / Next.js</strong>. Chaque
+                ligne de code est pensée pour la maintenabilité et la performance.
+              </p>
+              <p>
+                Adepte des principes{' '}
+                <strong className="text-foreground font-semibold">SOLID</strong> et du{' '}
+                <strong className="text-foreground font-semibold">Clean Code</strong>, je privilégie
+                les architectures robustes et évolutives. Résultats mesurables : réductions de 40 à
+                70% des temps de traitement sur mes projets récents.
+              </p>
             </div>
 
-            {/* Highlights */}
-            <div className="space-y-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-              <p className="text-xs font-bold text-primary uppercase tracking-[0.3em] mb-6">
-                Ce que j'apporte
-              </p>
+            <dl className="grid sm:grid-cols-2 gap-3">
+              {INFO_CARDS.map(({ icon: Icon, label, value }) => (
+                <div key={label} className="rounded-xl border border-wire bg-surface p-4">
+                  <dt className="flex items-center gap-2 text-xs text-dim">
+                    <Icon size={14} className="shrink-0" aria-hidden="true" />
+                    {label}
+                  </dt>
+                  <dd className="mt-1 text-sm font-medium text-foreground">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-medium text-dim mb-4">Ce que j’apporte</h3>
+            <ul className="space-y-3">
               {HIGHLIGHTS.map(({ number, title, description }) => (
-                <CyberCard key={number} className="flex gap-5" hover>
-                  <span className="text-4xl font-extrabold text-primary/15 shrink-0 leading-none mt-1 font-mono">
+                <Card key={number} as="li" size="sm" className="flex gap-4 p-5">
+                  <span className="text-sm font-mono text-ghost shrink-0 mt-0.5" aria-hidden="true">
                     {number}
                   </span>
                   <div>
-                    <h4 className="font-bold text-foreground text-sm mb-1.5">{title}</h4>
-                    <p className="text-xs text-dim leading-relaxed">{description}</p>
+                    <h4 className="font-semibold text-foreground">{title}</h4>
+                    <p className="mt-1 text-sm text-dim leading-relaxed">{description}</p>
                   </div>
-                </CyberCard>
+                </Card>
               ))}
-            </div>
+            </ul>
           </div>
+        </div>
       </div>
     </section>
   )

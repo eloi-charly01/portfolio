@@ -1,136 +1,78 @@
-'use client'
-
-import { ArrowDown, Download, Mail } from 'lucide-react'
+import { Download, Mail, MapPin } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/ui/SocialIcons'
-import { useTypewriter } from '@/hooks/useTypewriter'
-import { CyberButton } from '../ui/CyberButton'
+import { Button } from '../ui/Button'
 import { PERSONAL_INFO } from '@/constants/data'
 
-const TYPEWRITER_TEXTS = [
-  'PHP · Symfony · Laravel',
-  'API Platform · REST · GraphQL',
-  'React · Next.js · TypeScript',
-  'Architecture · DDD · CQRS',
+const SOCIAL_LINKS = [
+  { href: PERSONAL_INFO.github, icon: GithubIcon, label: 'GitHub' },
+  { href: PERSONAL_INFO.linkedin, icon: LinkedinIcon, label: 'LinkedIn' },
+  { href: `mailto:${PERSONAL_INFO.email}`, icon: Mail, label: 'Email' },
 ]
 
-function TypewriterSubtitle() {
-  const text = useTypewriter(TYPEWRITER_TEXTS)
-  return (
-    <span className="text-primary font-mono">
-      {text}
-      <span className="animate-pulse">|</span>
-    </span>
-  )
-}
+const STATS = [
+  { value: `${PERSONAL_INFO.yearsOfExperience}+`, label: "ans d'expérience" },
+  { value: `${PERSONAL_INFO.projectsCompleted}+`, label: 'projets majeurs' },
+  { value: `${PERSONAL_INFO.technologiesMastered}+`, label: 'technologies' },
+]
 
 export function HeroSection() {
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Grid background */}
-      <div className="absolute inset-0 grid-bg" />
+    <section id="home" className="border-b border-wire">
+      <div className="max-w-6xl mx-auto px-6 pt-32 pb-20 sm:pt-40 sm:pb-28">
+        <p className="inline-flex items-center gap-2 text-sm text-dim">
+          <MapPin size={15} aria-hidden="true" />
+          Antananarivo, Madagascar · Disponible en télétravail
+        </p>
 
-      {/* Main content */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 pt-24 pb-16">
-        <div className="flex flex-col items-center text-center">
+        <h1 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-foreground">
+          Eloi Charly
+        </h1>
+        <p className="mt-4 text-2xl sm:text-3xl font-medium tracking-tight text-dim">
+          Développeur Full Stack
+        </p>
 
-          {/* Name */}
-          <div className="mb-6 animate-fade-in-up">
-            <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-extrabold tracking-tighter uppercase leading-none">
-              <span className="text-foreground">ELOI </span>
-              <span className="text-primary">CHARLY</span>
-            </h1>
-          </div>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">
+          Je conçois des applications métier robustes avec PHP, Symfony, Laravel et API Platform,
+          et des interfaces modernes avec React et Next.js.
+        </p>
 
-          {/* Title separator */}
-          <div className="flex items-center gap-5 mb-5 animate-fade-in-up" style={{ animationDelay: '150ms' }}>
-            <div className="h-px w-12 sm:w-24 bg-linear-to-r from-transparent to-primary/50" />
-            <span className="text-xs sm:text-sm font-bold tracking-[0.28em] uppercase text-dim whitespace-nowrap">
-              Développeur Full Stack
-            </span>
-            <div className="h-px w-12 sm:w-24 bg-linear-to-l from-transparent to-primary/50" />
-          </div>
-
-          {/* Typewriter subtitle */}
-          <p className="text-base sm:text-lg font-medium mb-10 h-6 animate-fade-in" style={{ animationDelay: '300ms' }}>
-            <TypewriterSubtitle />
-          </p>
-
-          {/* CTAs */}
-          <div
-            className="flex flex-col sm:flex-row gap-4 mb-12 animate-fade-in-up"
-            style={{ animationDelay: '450ms' }}
-          >
-            <CyberButton href="#projects" variant="primary" size="lg">
-              Voir mes projets
-            </CyberButton>
-            <CyberButton href="#contact" variant="outline" size="lg">
-              Me contacter
-            </CyberButton>
-            <CyberButton href="/cv/eloi-charly-cv.pdf" variant="ghost" size="lg" download>
-              <Download size={15} />
-              Télécharger CV
-            </CyberButton>
-          </div>
-
-          {/* Social links */}
-          <div
-            className="flex items-center gap-6 mb-16 animate-fade-in"
-            style={{ animationDelay: '600ms' }}
-          >
-            {[
-              { href: PERSONAL_INFO.github, icon: GithubIcon, label: 'GitHub' },
-              { href: PERSONAL_INFO.linkedin, icon: LinkedinIcon, label: 'LinkedIn' },
-              { href: `mailto:${PERSONAL_INFO.email}`, icon: Mail, label: 'Email' },
-            ].map(({ href, icon: Icon, label }, i) => (
-              <span key={label} className="flex items-center gap-6">
-                {i > 0 && <span className="h-4 w-px bg-wire" aria-hidden="true" />}
-                <a
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel="noopener noreferrer"
-                  aria-label={`Voir mon profil ${label}`}
-                  className="flex items-center gap-1.5 text-dim hover:text-primary transition-colors text-xs font-semibold tracking-wider uppercase"
-                >
-                  <Icon size={15} aria-hidden="true" />
-                  {label}
-                </a>
-              </span>
-            ))}
-          </div>
-
-          {/* Stats */}
-          <div
-            className="grid grid-cols-3 gap-8 sm:gap-20 animate-fade-in-up"
-            style={{ animationDelay: '750ms' }}
-          >
-            {[
-              { value: `${PERSONAL_INFO.yearsOfExperience}+`, label: "ans d'expérience" },
-              { value: `${PERSONAL_INFO.projectsCompleted}+`, label: 'projets majeurs' },
-              { value: `${PERSONAL_INFO.technologiesMastered}+`, label: 'technologies' },
-            ].map(({ value, label }) => (
-              <div key={label} className="text-center">
-                <div className="text-3xl sm:text-4xl font-extrabold text-primary">
-                  {value}
-                </div>
-                <div className="text-xs text-dim mt-1 uppercase tracking-wider">{label}</div>
-              </div>
-            ))}
-          </div>
+        <div className="mt-10 flex flex-col sm:flex-row gap-3">
+          <Button href="#projects" size="lg">
+            Voir mes projets
+          </Button>
+          <Button href="#contact" variant="outline" size="lg">
+            Me contacter
+          </Button>
+          <Button href="/cv/eloi-charly-cv.pdf" variant="ghost" size="lg" download>
+            <Download size={16} aria-hidden="true" />
+            Télécharger le CV
+          </Button>
         </div>
-      </div>
 
-      {/* Scroll indicator */}
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in"
-        style={{ animationDelay: '900ms' }}
-      >
-        <span className="text-xs text-ghost tracking-[0.3em] uppercase font-mono">Scroll</span>
-        <div className="animate-bounce-slow">
-          <ArrowDown size={14} className="text-primary" />
-        </div>
+        <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+          {SOCIAL_LINKS.map(({ href, icon: Icon, label }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className="inline-flex items-center gap-2 py-2 text-sm font-medium text-dim hover:text-foreground transition-colors"
+              >
+                <Icon size={16} aria-hidden="true" />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <dl className="mt-14 grid grid-cols-3 gap-6 max-w-xl border-t border-wire pt-8">
+          {STATS.map(({ value, label }) => (
+            <div key={label} className="flex flex-col">
+              <dt className="order-last mt-1 text-sm text-dim">{label}</dt>
+              <dd className="text-3xl font-semibold tracking-tight text-foreground">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
