@@ -10,12 +10,10 @@ export function Badge({ children, variant = 'default', className }: BadgeProps) 
   return (
     <span
       className={cn(
-        'inline-flex items-center px-2.5 py-0.5 text-xs font-semibold tracking-wider uppercase',
-        variant === 'default' && 'bg-primary/10 text-primary border border-primary/30',
-        variant === 'outline' &&
-          'bg-transparent text-primary border border-primary/40 hover:bg-primary/5 transition-colors',
-        variant === 'tech' &&
-          'bg-panel text-dim border border-wire/70 hover:border-primary/40 hover:text-primary transition-colors cursor-default',
+        'inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium',
+        variant === 'outline'
+          ? 'border border-wire text-foreground'
+          : 'border border-wire bg-panel text-dim',
         className
       )}
     >
