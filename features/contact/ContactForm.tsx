@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useState } from 'react'
 import { Send, Loader2, CheckCircle, AlertCircle } from 'lucide-react'
-import { CyberButton } from '@/components/ui/CyberButton'
+import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 
 const schema = z.object({
@@ -20,7 +20,23 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>
 
 const inputBase =
-  'w-full bg-surface border px-4 py-3 text-sm text-foreground placeholder:text-ghost focus:outline-none transition-colors'
+  'w-full rounded-lg border bg-surface px-3.5 py-2.5 text-base sm:text-sm text-foreground placeholder:text-ghost transition-colors focus:outline-none focus:ring-2'
+
+const inputState = (hasError: boolean) =>
+  hasError
+    ? 'border-red-700 focus:ring-red-200'
+    : 'border-wire hover:border-neutral-400 focus:border-foreground focus:ring-neutral-200'
+
+const labelClass = 'block text-sm font-medium text-foreground mb-1.5'
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null
+  return (
+    <p id={id} className="mt-1.5 text-sm text-red-700">
+      {message}
+    </p>
+  )
+}
 
 export function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
@@ -50,15 +66,17 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="flex flex-col items-center justify-center p-12 border border-primary/30 bg-primary/5 text-center clip-cyber">
-        <CheckCircle size={44} className="text-primary mb-4" />
-        <h3 className="font-extrabold text-foreground text-lg uppercase tracking-tight">
-          Message envoyé !
-        </h3>
-        <p className="text-dim mt-2 text-sm">Je vous répondrai dans les 24 heures.</p>
+      <div
+        role="status"
+        className="flex flex-col items-center justify-center rounded-xl border border-wire bg-surface p-12 text-center"
+      >
+        <CheckCircle size={40} className="text-foreground mb-4" aria-hidden="true" />
+        <h3 className="text-lg font-semibold text-foreground">Message envoyé !</h3>
+        <p className="mt-2 text-sm text-dim">Je vous répondrai dans les 24 heures.</p>
         <button
+          type="button"
           onClick={() => setStatus('idle')}
-          className="mt-5 text-xs text-primary underline underline-offset-2 hover:text-foreground transition-colors"
+          className="mt-5 py-1 text-sm font-medium text-foreground underline underline-offset-4 hover:text-dim"
         >
           Envoyer un autre message
         </button>
@@ -67,7 +85,11 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="relative space-y-4 rounded-xl border border-wire bg-surface p-6"
+      noValidate
+    >
       {/* Honeypot — invisible pour les humains, rempli par les bots */}
       <input
         {...register('website')}
@@ -78,115 +100,98 @@ export function ContactForm() {
         className="absolute left-[-9999px] h-0 w-0 opacity-0"
       />
 
-      {/* Name + Email */}
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="contact-name" className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
-            Nom *
+          <label htmlFor="contact-name" className={labelClass}>
+            Nom <span aria-hidden="true">*</span>
           </label>
           <input
             {...register('name')}
             id="contact-name"
+            autoComplete="name"
+            required
             aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? 'contact-name-error' : undefined}
             placeholder="Jean Dupont"
-            className={cn(
-              inputBase,
-              errors.name ? 'border-red-500/70 focus:border-red-500' : 'border-wire focus:border-primary'
-            )}
+            className={cn(inputBase, inputState(!!errors.name))}
           />
-          {errors.name && (
-            <p className="text-red-400 text-xs mt-1">{errors.name.message}</p>
-          )}
+          <FieldError id="contact-name-error" message={errors.name?.message} />
         </div>
         <div>
-          <label htmlFor="contact-email" className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
-            Email *
+          <label htmlFor="contact-email" className={labelClass}>
+            Email <span aria-hidden="true">*</span>
           </label>
           <input
             {...register('email')}
             id="contact-email"
-            aria-invalid={!!errors.email}
             type="email"
+            autoComplete="email"
+            required
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? 'contact-email-error' : undefined}
             placeholder="jean@example.com"
-            className={cn(
-              inputBase,
-              errors.email ? 'border-red-500/70 focus:border-red-500' : 'border-wire focus:border-primary'
-            )}
+            className={cn(inputBase, inputState(!!errors.email))}
           />
-          {errors.email && (
-            <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>
-          )}
+          <FieldError id="contact-email-error" message={errors.email?.message} />
         </div>
       </div>
 
-      {/* Subject */}
       <div>
-        <label htmlFor="contact-subject" className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
-          Sujet *
+        <label htmlFor="contact-subject" className={labelClass}>
+          Sujet <span aria-hidden="true">*</span>
         </label>
         <input
           {...register('subject')}
           id="contact-subject"
+          required
           aria-invalid={!!errors.subject}
+          aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
           placeholder="Mission freelance · Recrutement · Collaboration"
-          className={cn(
-            inputBase,
-            errors.subject ? 'border-red-500/70 focus:border-red-500' : 'border-wire focus:border-primary'
-          )}
+          className={cn(inputBase, inputState(!!errors.subject))}
         />
-        {errors.subject && (
-          <p className="text-red-400 text-xs mt-1">{errors.subject.message}</p>
-        )}
+        <FieldError id="contact-subject-error" message={errors.subject?.message} />
       </div>
 
-      {/* Message */}
       <div>
-        <label htmlFor="contact-message" className="block text-xs font-bold text-dim uppercase tracking-wider mb-1.5">
-          Message *
+        <label htmlFor="contact-message" className={labelClass}>
+          Message <span aria-hidden="true">*</span>
         </label>
         <textarea
           {...register('message')}
           id="contact-message"
+          required
           aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? 'contact-message-error' : undefined}
           rows={5}
           placeholder="Décrivez votre projet, votre besoin ou votre proposition..."
-          className={cn(
-            inputBase,
-            'resize-none',
-            errors.message ? 'border-red-500/70 focus:border-red-500' : 'border-wire focus:border-primary'
-          )}
+          className={cn(inputBase, 'resize-y', inputState(!!errors.message))}
         />
-        {errors.message && (
-          <p className="text-red-400 text-xs mt-1">{errors.message.message}</p>
-        )}
+        <FieldError id="contact-message-error" message={errors.message?.message} />
       </div>
 
       {status === 'error' && (
-        <div role="alert" className="flex items-center gap-2 text-red-400 text-xs border border-red-500/30 bg-red-500/5 p-3">
-          <AlertCircle size={14} aria-hidden="true" />
-          Une erreur s'est produite. Veuillez réessayer ou m'écrire directement.
+        <div
+          role="alert"
+          className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"
+        >
+          <AlertCircle size={16} aria-hidden="true" />
+          Une erreur s&apos;est produite. Veuillez réessayer ou m&apos;écrire directement.
         </div>
       )}
 
-      <CyberButton
-        type="submit"
-        variant="primary"
-        size="lg"
-        disabled={status === 'loading'}
-        className="w-full"
-      >
+      <Button type="submit" size="lg" disabled={status === 'loading'} className="w-full">
         {status === 'loading' ? (
           <>
-            <Loader2 size={15} className="animate-spin" />
+            <Loader2 size={16} className="animate-spin" aria-hidden="true" />
             Envoi en cours...
           </>
         ) : (
           <>
-            <Send size={15} />
+            <Send size={16} aria-hidden="true" />
             Envoyer le message
           </>
         )}
-      </CyberButton>
+      </Button>
     </form>
   )
 }
